@@ -54,6 +54,24 @@ describe('country geometry', () => {
     expect(Math.round(distance / 1609.34 / 5) * 5).toBe(50);
   });
 
+  test('measures Iran from Kuwait’s Bubiyan Island', () => {
+    const kuwait = getCountry('Kuwait');
+    const iran = getCountry('Iran');
+    expect(kuwait.geometry.type).toBe('MultiPolygon');
+    if (kuwait.geometry.type !== 'MultiPolygon') throw new Error('Expected Kuwait’s island');
+    expect(kuwait.geometry.coordinates).toHaveLength(2);
+    const [mainland, bubiyan] = kuwait.geometry.coordinates;
+    expect(bubiyan[0][0]).toEqual(bubiyan[0].at(-1));
+
+    const distance = polygonDistance(kuwait, iran);
+    expect(distance).toBeGreaterThan(18_000);
+    expect(distance).toBeLessThan(20_000);
+    expect(polygonDistance(iran, kuwait)).toBe(distance);
+    const mainlandOnly = { ...kuwait, geometry: { type: 'Polygon' as const, coordinates: mainland } };
+    expect(polygonDistance(mainlandOnly, iran)).toBeGreaterThan(distance);
+    expect(Math.round(distance / 5000) * 5).toBe(20);
+  });
+
   test('measures Lithuania against the full mainland Russia border', () => {
     const lithuania = getCountry('Lithuania');
     const russia = getCountry('Russia');

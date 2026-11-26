@@ -15,7 +15,10 @@ const handlers = new Map();
 for (const name of ['answer', 'account', 'dailyStats', 'sponsor', 'subscribe']) {
   handlers.set('/' + name, await vite.ssrLoadModule('/functions/' + name + '.ts'));
 }
-const env = { CRYPTO_KEY: 'puzzle-date-test-key', NITROPAY_PRIVATE_KEY: 'synthetic-sponsor-key' };
+const env = {
+  CRYPTO_KEY: 'puzzle-date-test-key',
+  NITROPAY_PRIVATE_KEY: 'synthetic-sponsor-key', // secret-scan: allow synthetic fixture
+};
 const server = createHTTPServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${port}`);
   if (url.pathname === '/__test__/violations') {
