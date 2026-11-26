@@ -1712,9 +1712,9 @@ const answers = [
   },
   {
     id: 283,
-    key: 96,
+    key: 196,
     date: '2027-04-08',
-    name: 'Angola',
+    name: 'Nauru',
   },
   {
     id: 284,
@@ -1874,9 +1874,9 @@ const answers = [
   },
   {
     id: 310,
-    key: 196,
+    key: 96,
     date: '2027-05-05',
-    name: 'Nauru',
+    name: 'Angola',
   },
   {
     id: 311,
